@@ -5,7 +5,7 @@
 * [[MD|MD]] - Measures performance for a simple nbody pairwise computation (the Lennard-Jones potential from molecular dynamics)
 * [[Reduction|Reduction]] - Measures performance for a large sum reduction operation using single precision floating point data
 * [[Scan|Scan]] - Measures performance for an exclusive parallel prefix sum of single precision floating point data
-* [[SGEMM|SGEMM]] - Measures performance for device versions of the SGEMM BLAS routine, on a square matrix  
+* [[GEMM|GEMM]] - Measures performance for device versions of the SGEMM BLAS routine, on a square matrix  
 * [[Sort|Sort]] - Measures performance for a radix sort on unsigned integer key-value pairs
 * [[Spmv|Spmv]] - Measures performance for sparse matrix-dense vector multiplication
 * [[Stencil2D|Stencil2D]] - Measures performance for a 2D, 9-point single precision stencil computation (includes PCIe transfer)
