@@ -22,7 +22,7 @@ The SHOC benchmark suite is divided into two primary categories: stress tests an
 
 ### Download
 
-SHOC 1.1.2 is now available. Please see [[the Downloads page][Downloads]] to see the list of changes and to get your copy.
+SHOC 1.1.2 is now available. Please see [[the Downloads page|Downloads]] to see the list of changes and to get your copy.
 
 ### Contact
 Sign up to the SHOC announcement list at https://elist.ornl.gov/mailman/listinfo/shoc-announce in order to receive alerts of new releases and other changes.
