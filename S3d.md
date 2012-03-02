@@ -8,8 +8,8 @@
 
 **Includes PCIe Transfer Time**: Yes, in [testName]_PCIe measurements
 
-**Parameters**:
-  * No benchmark specific parameters
+**Parameters**
+* No benchmark specific parameters
 
 **Specific Tests**
 
