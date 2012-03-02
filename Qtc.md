@@ -21,10 +21,10 @@ With these sizes, a run on a Tesla C2070, will take approximately: 0.1, 2, 20, o
 * --PointCount,  point count
 * --DataFile, BLAST data input file name
 * --Threshold, cluster diameter threshold
-* --SaveOutput, BLAST data input file name
-* --Verbose, Print cluster cardinalities (duplicates verbose? -s? -K)
+* --SaveOutput, save the resulting clusters in different files
+* --Verbose, print cluster cardinalities
 * --TextureMem, Use Texture memory for distance matrix
-* --Dense, Enable the use of a dense distance matrix regardless of problem size
+* --Dense, Use the compact storage distance matrix regardless of problem size
 
 
 **Specific Tests**
