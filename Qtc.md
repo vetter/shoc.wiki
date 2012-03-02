@@ -1,6 +1,6 @@
 # Quality Threshold Clustering (QTC)
 
-**Description**: Measures performance for a quality threshold clustering algorithm.
+**Description**: Measures performance of the Quality Threshold Clustering algorithm.
 
 **Problem Sizes** (number of points, threshold)
 
@@ -11,13 +11,14 @@
 
 With these sizes, a run on a Tesla C2070, will take approximately: 0.1, 2, 20, or 200 seconds
 
-**Precision**: Both
+**Precision**: float
 
 **Includes PCIe Transfer Time**: Yes, in [testName]_PCIe measurements
 
 **Parameters**
 
-* --PointCount,  point count (overrides -s? -K)
+* -s, sample problem sizes (overrides all other parameters)
+* --PointCount,  point count
 * --DataFile, BLAST data input file name
 * --Threshold, cluster diameter threshold
 * --SaveOutput, BLAST data input file name
