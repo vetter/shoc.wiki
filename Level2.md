@@ -1,5 +1,6 @@
 # List of Level 2 Benchmarks
   * [[S3D|S3D]] - Measures performance for S3D's getrates kernel.  Getrates computes the rate of various chemical reactions across a regular 3D grid.
+  * [[QTC|QTC]] - Measures performance of a quality threshold clustering algorithm.
 
 # Problem Sizes
 SHOC contains several predefined problem sizes, specified with the -s parameter.  The sizes are as follows:
