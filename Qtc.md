@@ -4,12 +4,12 @@
 
 **Problem Sizes** (number of points, threshold)
 
-* s=1 (8192, 3)
-* s=2 (20000, 3)
-* s=3 (32768, 1)
-* s=4 (65536, 1)
+* s=1 (2048, 3)
+* s=2 (8192, 3)
+* s=3 (16384, 3)
+* s=4 (32768, 1)
 
-With these sizes, a run on a Tesla C2070, will take approximately: 0.1, 2, 20, or 200 seconds
+With these sizes, a run on a Tesla C2070, will take approximately: 1, 6, 60, and 1200 seconds respectively
 
 **Precision**: float
 
@@ -17,7 +17,7 @@ With these sizes, a run on a Tesla C2070, will take approximately: 0.1, 2, 20, o
 
 **Parameters**
 
-* -s, sample problem sizes (overrides all other parameters)
+* --s, sample problem sizes (overrides all other parameters)
 * --PointCount,  point count
 * --DataFile, BLAST data input file name
 * --Threshold, cluster diameter threshold
