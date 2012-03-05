@@ -17,7 +17,7 @@ With these sizes, a run on a Tesla C2070, will take approximately: 1, 6, 60, and
 
 **Parameters**
 
-* --s, sample problem sizes (overrides all other parameters)
+* --s, preselected problem sizes (overrides all other parameters)
 * --PointCount,  point count
 * --DataFile, BLAST data input file name
 * --Threshold, cluster diameter threshold
