@@ -4,12 +4,12 @@
 
 **Problem Sizes** (number of points, threshold)
 
-* s=1 (2048, 3)
-* s=2 (8192, 3)
+* s=1 (8192, 3)
+* s=2 (16384, 1)
 * s=3 (16384, 3)
 * s=4 (32768, 1)
 
-With these sizes, a run on a Tesla C2070, will take approximately: 1, 6, 60, and 1200 seconds respectively
+With these sizes, a run on a Tesla C2070, will take approximately: 7, 20, 50, and 1200 seconds respectively
 
 **Precision**: float
 
@@ -23,8 +23,8 @@ With these sizes, a run on a Tesla C2070, will take approximately: 1, 6, 60, and
 * --Threshold, cluster diameter threshold
 * --SaveOutput, save the resulting clusters in different files
 * --Verbose, print cluster cardinalities
-* --TextureMem, Use Texture memory for distance matrix
-* --Dense, Use the compact storage distance matrix regardless of problem size
+* --TextureMem, use Texture memory for distance matrix
+* --Dense, use the compact storage distance matrix regardless of problem size
 
 
 **Specific Tests**
