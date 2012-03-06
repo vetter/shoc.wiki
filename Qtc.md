@@ -4,12 +4,12 @@
 
 **Problem Sizes** (number of points, threshold)
 
-* s=1 (8192, 3)
-* s=2 (16384, 1)
-* s=3 (16384, 3)
-* s=4 (32768, 1)
+* s=1 ( 8*1024, 1)
+* s=2 (16*1024, 1)
+* s=3 (16*1024, 4)
+* s=4 (26*1024, 1)
 
-With these sizes, a run on a Tesla C2070, will take approximately: 7, 20, 50, and 1200 seconds respectively
+With these sizes, a run on a Tesla C2070, will take approximately: 3.5, 16, 90 and 550 seconds respectively
 
 **Precision**: float
 
