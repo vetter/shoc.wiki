@@ -88,3 +88,36 @@ my $numa;
    return $str;
 ```
 
+## How do I use SHOC on a Cray XK6 like the Titan system at Oak Ridge National Laboratory?
+
+A Cray XK6 is similar to a stock Linux cluster with GPUs in some ways, but the differences mean that slight adaptations are needed to build and run SHOC on an XK6.
+
+For building, we recommend using the PrgEnv-gnu programming environment.  This environment provides the traditional 'cc' and 'CC' compiler driver scripts for C and C++, respectively, but these scripts use the GNU compilers instead of the PGI or Intel compilers.  You may need to 'module swap' your PrgEnv module to use the GNU version of this module.
+
+Configure SHOC using the configure driver script in $SHOC_HOME/config/conf-titan.sh.  Check the contents of this script first to make sure it will configure SHOC the way you want it.  Assuming you have the cuda module loaded when you compile, this script should configure SHOC to build both the OpenCL and CUDA versions of the benchmarks, in both serial and MPI modes.
+
+Unlike some traditional Linux clusters that use batch queue software, when a job runs on an XK6 its job script runs on a service node, not one of the compute nodes.  These service nodes don't have attached GPUs, so you will *not* be able to simply run one of the serial mode SHOC benchmark programs with something like:
+
+```
+$ ./BusSpeedDownload
+```
+
+Instead, even for serial programs, you must use the aprun command, e.g.:
+
+```
+$ cd bin/Serial/CUDA
+$ aprun $PWD/BusSpeedDownload
+```
+
+SHOC's Perl driver script does work on Titan.  Run it with something like:
+
+```
+$ cd tools
+$ aprun perl $PWD/driver.pl -cuda -s3
+```
+For the MPI-mode parallel programs, you will want to ensure that you start one process per node (since that one process controls the one GPU attached to each node).  Assuming you have allocated eight nodes (i.e., using size=128 in the PBS -l option):
+
+```
+$ cd bin/TP/CUDA
+$ aprun -n 8 -N 1 $PWD/Stencil2D --msize 4,2 -s 3
+```
