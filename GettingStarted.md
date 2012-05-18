@@ -2,10 +2,10 @@
 This guide provides a simple walkthrough on how to build and run the SHOC benchmark suite.  For more comprehensive information, please consult the SHOC Manual.
 
 ## Step 1: Unzip Source
-The first thing to do is extract the source:
+The first thing to do is extract the source, e.g.:
 
 ```
-tar -xvzf shoc-1.1.0.tar.gz
+$ tar -xvzf shoc-1.1.0.tar.gz
 ```
 
 ## Step 2: Configure Build Environment
@@ -14,7 +14,7 @@ Next, run configure so the build system knows the versions of the benchmarks to 
 It works by searching for things in your path and the compiler flags you specify, so be sure everything is set up, then run `./configure`  Or, if you're using Linux and OpenMPI or MPICH, you can use the scripts in the config directory like so:
 
 ```
-sh ./config/conf-linux-openmpi.sh
+$ sh ./config/conf-linux-openmpi.sh
 ```
 
 How does SHOC know where to find CUDA and OpenCL?  It searches default locations (like `/usr/local/cuda`) and any other places based on the compiler flags (e.g. `CPPFLAGS`) that are passed to configure.  Take a look at what's in `conf-keeneland.sh` for an example using CUDA and `conf-atlanta.sh` for an example using AMD APP SDK.
@@ -27,34 +27,34 @@ If you're having problems building the suite, email shoc-help@elist.ornl.gov
 Assuming you have set things up with configure, the suite should build with:
 
 ```
-make
+$ make
 ```
 
 Now, check to make sure your benchmarks built.  Go to the bin directory.
 
 ```
-cd bin
-ls
+$ cd bin
+$ ls
 EP Serial TP
 ```
 
 These three folders contain the embarrassingly parallel, serial, and true parallel versions, respectively.  Each directory has a subdirectory for OpenCL and CUDA, and those should contain the individual benchmark executables like so:
 
 ```
-ls ./Serial/
+$ ls ./Serial/
 CUDA OpenCL
 
-ls ./Serial/CUDA/
+$ ls ./Serial/CUDA/
 BusSpeedDownload  FFT       Reduction  SGEMM  Stability
 BusSpeedReadback  MaxFlops  S3D        Sort   Stencil2D
 DeviceMemory      MD        Scan       Spmv   Triad
 ```
 
 # Step #4 Run the Benchmarks
-We recommend using the perl driver script.  It's located in the tools directory.
+On most systems, we recommend using the perl driver script.  It's located in the tools directory.  See the FAQ for some system-specific information about running SHOC, such as how to run it on the Titan Cray XK6 system at Oak Ridge National Laboratory.
 
 ```
-cd tools
+$ cd tools
 ```
 
 The driver script assumes you have `mpirun` and the MPI libraries in your path.  Set those up with:
@@ -77,7 +77,7 @@ To run the driver in serial mode, specify either `-cuda` or `-opencl`, based on 
 Example output from a machine with 2 Tesla GPUs, using only device 0:
 
 ```
-[arsarwade@newark tools]$ perl driver.pl -cuda -s 4 -d 0
+$ perl driver.pl -cuda -s 4 -d 0
 --- Welcome To The SHOC Benchmark Suite version 1.1.0 --- 
 Hostname: newark.ftpn.ornl.gov 
 Number of available devices: 2 
