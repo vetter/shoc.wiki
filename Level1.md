@@ -8,7 +8,7 @@
 * [[GEMM|GEMM]] - Measures performance for device versions of the SGEMM BLAS routine, on a square matrix  
 * [[Sort|Sort]] - Measures performance for a radix sort on unsigned integer key-value pairs
 * [[Spmv|Spmv]] - Measures performance for sparse matrix-dense vector multiplication
-* [[Stencil2D|Stencil2D]] - Measures performance for a 2D, 9-point single precision stencil computation (includes PCIe transfer)
+* [[Stencil2D|Stencil2D]] - Measures performance for a 2D, 9-point single and double precision stencil computation (includes PCIe transfer)
 * [[Triad|Triad]] - a version of the stream triad benchmark, measures bandwidth for a large vector dot product operation (includes PCIe transfer)
 
 # Problem Sizes
