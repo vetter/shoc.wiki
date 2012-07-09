@@ -30,7 +30,7 @@ Sign up to the SHOC announcement list at https://elist.ornl.gov/mailman/listinfo
 ### Documentation
 
 #### User Manual
-[The SHOC Manual, version 1.1.2](http://ft.ornl.gov/~kspafford/shoc-manual-1.1.2.pdf)
+[Available on the Downloads page](https://github.com/spaffy/shoc/downloads)
 
 #### Getting Started
 [[A quick walkthrough on how to build and run the benchmarks|GettingStarted]]
