@@ -1,3 +1,3 @@
 ## SHOC Official Releases
 
-* Clone a git tag or [grab a tarball](http://github.com/spaffy/shoc/downloads)
+* Clone our git repo or [grab a zipball](https://github.com/vetter/shoc/archive/master.zip)
