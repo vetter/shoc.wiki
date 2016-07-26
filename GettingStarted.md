@@ -1,5 +1,5 @@
 # Getting Started
-This guide provides a simple walkthrough on how to build and run the SHOC benchmark suite.  For more comprehensive information, please consult the SHOC Manual.
+This guide provides a simple walkthrough on how to build and run the SHOC benchmark suite.  For more comprehensive information, please consult the SHOC Manual.  You can find this manual in the 'doc' directory of the SHOC source distribution.  The steps to build and run SHOC differ slightly based on the version of the code you are using.
 
 ## Step 1: Unzip Source
 The first thing to do is extract the source, e.g.:
@@ -8,14 +8,19 @@ The first thing to do is extract the source, e.g.:
 $ tar -xvzf shoc-1.1.0.tar.gz
 ```
 
+Alternatively, you can clone the SHOC source code repository and either work with the most recent development version, or check out a tagged version.
+
+
 ## Step 2: Configure Build Environment
 Next, run configure so the build system knows the versions of the benchmarks to build. It figures out whether it should build CUDA, OpenCL, and MPI versions (or maybe all of them).
 
-It works by searching for things in your path and the compiler flags you specify, so be sure everything is set up, then run `./configure`  Or, if you're using Linux and OpenMPI or MPICH, you can use the scripts in the config directory like so:
+It works by searching for things in your path and the compiler flags you specify, so be sure everything is set up, then run `./configure`  Or, if you're using Linux and OpenMPI or MPICH, you can use the scripts in the config directory, e.g.:
 
 ```
 $ sh ./config/conf-linux-openmpi.sh
 ```
+
+Note that you may have to adapt one of these configure driver scripts to match your target system before running the script.
 
 How does SHOC know where to find CUDA and OpenCL?  It searches default locations (like `/usr/local/cuda`) and any other places based on the compiler flags (e.g. `CPPFLAGS`) that are passed to configure.  Take a look at what's in `conf-keeneland.sh` for an example using CUDA and `conf-atlanta.sh` for an example using AMD APP SDK.
 
@@ -30,7 +35,11 @@ Assuming you have set things up with configure, the suite should build with:
 $ make
 ```
 
-Now, check to make sure your benchmarks built.  Go to the bin directory.
+Now, check to make sure your benchmarks built.
+
+### Checking SHOC Versions 1.1.4 and Earlier
+
+Go to the bin directory.
 
 ```
 $ cd bin
@@ -50,8 +59,30 @@ BusSpeedReadback  MaxFlops  S3D        Sort   Stencil2D
 DeviceMemory      MD        Scan       Spmv   Triad
 ```
 
-# Step #4 Run the Benchmarks
-On most systems, we recommend using the perl driver script.  It's located in the tools directory.  See the FAQ for some system-specific information about running SHOC, such as how to run it on the Titan Cray XK6 system at Oak Ridge National Laboratory.
+### Checking Versions After 1.1.4
+
+After SHOC version 1.1.4, we modified SHOC's configure and build process to be more consistent with other projects that use autoconf for configuration.  To check that the benchmarks you expected to build did indeed get built, the easiest way is to install the suite and then check the executables that were installed.  You should see something like the following:
+
+'''
+$ make install
+$ ls bin
+Serial shocdriver
+$ ls bin/Serial
+CUDA Serial
+$ ls bin/Serial/CUDA
+BFS              GEMM             QTC              Spmv
+BusSpeedDownload MD               Reduction        Stability
+BusSpeedReadback MD5Hash          S3D              Stencil2D
+DeviceMemory     MaxFlops         Scan             Triad
+FFT              NeuralNet        Sort
+'''
+
+## Step #4 Run the Benchmarks
+On most systems, we recommend using the perl driver script.  The script's name and location differs based on the SHOC version you're using.
+
+### SHOC Versions 1.1.4 and Earlier
+
+The perl driver script is located in the tools directory.  See the FAQ for some system-specific information about running SHOC, such as how to run it on the Titan Cray XK6 system at Oak Ridge National Laboratory.
 
 ```
 $ cd tools
@@ -229,4 +260,8 @@ Running benchmark S3D
     result for s3d_dp:                          31.0898 GFLOPS
 ```
 
-Ok, that's it.  If you have any problems, send an email to the help list.
+### SHOC Versions After 1.1.4
+
+After installing SHOC, the driver script is located at bin/shocdriver.  Run it as described in the section about running the driver script from versions 1.1.4 and earlier.
+
+If you have any problems, please check the SHOC manual and/or send an email to the SHOC help list at shoc-help@elist.ornl.gov.
